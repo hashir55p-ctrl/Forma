@@ -1,0 +1,54 @@
+name: Build Forma assets
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "assets/**/*.forma"
+      - "assets/*.forma"
+      - ".github/workflows/forma-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Forma CLI
+        run: npm install --global forma-3d
+
+      - name: Build Forma scenes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          shopt -s globstar nullglob
+          files=(assets/**/*.forma assets/*.forma)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No .forma files found under assets/. Add a scene file and run this workflow again."
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            name="$(basename "${file%.*}")"
+            out="build/$name"
+            mkdir -p "$out"
+            echo "Building $file"
+            forma-3d eval --strict --out "$out/$name.glb" --render "$out/$name.png" --draw "$out/$name.svg" < "$file"
+          done
+
+      - name: Upload generated assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: forma-assets
+          path: build/
+          if-no-files-found: error
+          retention-days: 14
