@@ -1,6 +1,7 @@
 # THE FACILITY — Asset 01: Security Door
 # Units: metres. Z-up. Front face points toward -Y.
 # Assembly dimensions: 2.68 m wide x 0.30 m deep x 3.20 m high.
+# Cloud build validation: Facility Security Door
 
 door_slab = box(2.28, 0.18, 2.92, at=(0, 0, 1.51))
   | mat("painted_armour", color=(0.16, 0.19, 0.20), metallic=0.72, roughness=0.38)
