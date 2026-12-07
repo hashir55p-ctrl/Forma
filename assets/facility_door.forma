@@ -1,7 +1,7 @@
 # THE FACILITY — Asset 01: Security Door
 # Units: metres. Z-up. Front face points toward -Y.
 # Assembly dimensions: 2.68 m wide x 0.30 m deep x 3.20 m high.
-# Cloud build validation: Facility Security Door
+# Multi-part assembly; export with --scene to retain every named component.
 
 door_slab = box(2.28, 0.18, 2.92, at=(0, 0, 1.51))
   | mat("painted_armour", color=(0.16, 0.19, 0.20), metallic=0.72, roughness=0.38)
@@ -45,5 +45,6 @@ warning_lens = box(0.14, 0.035, 0.09, at=(-0.78, -0.225, 2.72))
 access_panel = box(0.34, 0.035, 0.42, at=(-0.68, -0.1075, 1.55))
   | mat("access_panel", color=(0.10, 0.13, 0.13), metallic=0.62, roughness=0.34)
 
-access_screen = box(0.22, 0.018, 0.12, at=(-0.68, -0.14, 1.64))
+# Screen moved forward slightly so it seats into the access-panel face.
+access_screen = box(0.22, 0.018, 0.12, at=(-0.68, -0.137, 1.64))
   | mat("screen_glass", color=(0.025, 0.16, 0.17), metallic=0.25, roughness=0.18, emissive=(0.01, 0.12, 0.14), emissive_strength=0.7)
