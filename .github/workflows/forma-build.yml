@@ -42,7 +42,7 @@ jobs:
             out="build/$name"
             mkdir -p "$out"
             echo "Building $file"
-            forma-3d eval --strict --out "$out/$name.glb" --render "$out/$name.png" --draw "$out/$name.svg" < "$file"
+            forma-3d eval --strict --scene --out "$out/$name.glb" --render "$out/$name.png" --draw "$out/$name.svg" "$file"
           done
 
       - name: Upload generated assets
